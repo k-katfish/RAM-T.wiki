@@ -6,37 +6,57 @@ All Locations:
 
 ```
 {
-  "$schema": "http://json-schema.org/draft-04/schema#",
-  "type": "array",
-  "items": [
-    {
-      "type": "object",
-      "properties": {
-        "name": {
-          "type": "string"
+    "$schema": "http://json-schema.org/draft-06/schema#",
+    "type": "array",
+    "items": {
+        "$ref": "#/definitions/locationslist"
+    },
+    "definitions": {
+        "locationslist": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "rooms": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Room"
+                    }
+                }
+            },
+            "required": [
+                "id",
+                "name",
+                "rooms"
+            ],
+            "title": "Welcome3Element"
         },
-        "id": {
-          "type": "integer"
-        },
-        "address": {
-          "type": "string"
-        },
-        "rooms": {
-          "type": "array",
-          "items": [
-            {
-              "type": "integer"
-            }
-          ]
+        "Room": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "name": {
+                    "type": "string"
+                },
+                "description": {
+                    "type": "string"
+                }
+            },
+            "required": [
+                "description",
+                "id",
+                "name"
+            ],
+            "title": "Room"
         }
-      },
-      "required": [
-        "name",
-        "id",
-        "address",
-        "rooms"
-      ]
     }
-  ]
 }
 ```
